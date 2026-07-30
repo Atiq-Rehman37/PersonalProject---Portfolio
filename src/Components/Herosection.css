@@ -1,0 +1,29 @@
+.herosection {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: var(--bg-primary);
+  text-align: justify;
+  background-size: cover;
+}
+
+.highlighted-name {
+  color: var(--accent-primary);
+}
+
+.stats-section {
+  background: rgba(50, 50, 50, 0.272);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+}
+
+.stats-section h3 {
+  color: var(--accent-primary);
+}
+
+@media screen and (max-width: 768px) {
+  .hero-description {
+    padding: 0px 25px;
+    text-align: justify;
+  }
+}

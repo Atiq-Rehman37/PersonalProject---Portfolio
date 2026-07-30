@@ -1,0 +1,116 @@
+.about-section {
+  background: var(--bg-primary);
+  color: white;
+}
+
+.section-subtitle {
+  color: var(--accent-primary);
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+
+.about-intro {
+  color: var(--text-secondary);
+  max-width: 700px;
+  margin: auto;
+}
+
+.about-image {
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+}
+
+.about-role {
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.about-role span {
+  color: var(--accent-primary);
+}
+
+.skills-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.skill-badge {
+  background: rgba(230, 57, 70, 0.12);
+  border: 1px solid rgba(230, 57, 70, 0.4);
+  color: white;
+  padding: 8px 14px;
+  border-radius: 50px;
+  font-size: 14px;
+}
+
+.about-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  text-align: center;
+  padding: 20px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.about-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--glow-red);
+}
+
+.about-card h3 {
+  color: var(--accent-primary);
+  margin-bottom: 5px;
+}
+
+.about-card p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.about-info-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 4px solid #ff3b3b; /* Change color to match your theme */
+  border-radius: 10px;
+  transition: 0.3s ease;
+}
+
+.about-info-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.about-info-icon {
+  font-size: 28px;
+  color: #ff3b3b;
+}
+
+.about-info-card h6 {
+  margin: 0;
+  color: #fff;
+  font-weight: 600;
+}
+
+.about-info-card p {
+  margin: 4px 0 0;
+  color: #bdbdbd;
+  font-size: 15px;
+}
+
+@media screen and (max-width: 768px) {
+  .about-role {
+    text-align: center;
+  }
+  .about-description {
+    text-align:  justify;
+  }
+  .about-section {
+  background: var(--bg-primary);
+  color: white;
+}
+}
