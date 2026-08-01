@@ -23,7 +23,7 @@
 
 @media screen and (max-width: 768px) {
   .hero-description {
-    padding: 0px 25px;
+    padding: 0px 15px;
     text-align: justify;
   }
 }
