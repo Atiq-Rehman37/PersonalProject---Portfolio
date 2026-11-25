@@ -1,52 +1,191 @@
+
+/* =========================================
+   SERVICES SECTION
+========================================= */
+
 .services-section {
   background: var(--bg-primary);
+  padding: 90px 0 !important;
+  position: relative;
+  overflow: hidden;
 }
 
+/* Section Heading */
+
+.section-subtitle {
+  color: var(--accent-primary);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.section-title span {
+  color: var(--accent-primary);
+}
+
+.text-secondary-custom {
+  color: var(--text-secondary);
+  font-size: 15px;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* =========================================
+   SERVICE CARDS
+========================================= */
+
 .service-card {
+  position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 18px;
-  padding: 30px 25px;
+  border-radius: 16px;
+  padding: 35px 25px;
   text-align: center;
-  transition: 0.3s ease;
   height: 100%;
+  overflow: hidden;
+  transition: all 0.35s ease;
 }
+
+/* Subtle Top Accent */
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background: var(--accent-primary);
+  transition: width 0.35s ease;
+}
+
+.service-card:hover::before {
+  width: 70%;
+}
+
+/* Card Hover */
 
 .service-card:hover {
   border-color: var(--accent-primary);
   box-shadow: var(--glow-red);
+  background: rgba(255, 0, 79, 0.035);
 }
 
+/* =========================================
+   SERVICE ICON
+========================================= */
+
 .service-icon {
-  width: 70px;
-  height: 70px;
-  margin: auto;
-  margin-bottom: 20px;
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 25px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  border-radius: 50%;
+  border-radius: 18px;
   color: var(--accent-primary);
 
-  background: rgba(230, 57, 70, 0.1);
-  border: 1px solid rgba(230, 57, 70, 0.25);
+  background: rgba(255, 0, 79, 0.08);
+  border: 1px solid rgba(255, 0, 79, 0.22);
+
+  transition: all 0.35s ease;
 }
 
+.service-card:hover .service-icon {
+  color: #ffffff;
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  transform: translateY(-5px) rotate(-5deg);
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
 .service-card h5 {
-  color: white;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
   margin-bottom: 15px;
-  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.service-card:hover h5 {
+  color: var(--accent-primary);
 }
 
 .service-card p {
   color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.8;
   margin-bottom: 0;
-  line-height: 1.7;
 }
-@media screen and (max-width: 768px) {
-  .service-text{
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+  .services-section {
+    padding: 70px 0 !important;
+  }
+
+  .service-card {
+    padding: 30px 22px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .services-section {
+    padding: 60px 0 !important;
+  }
+
+  .section-title {
+    font-size: 32px;
+  }
+
+  .service-card {
+    padding: 28px 22px;
+  }
+
+  .service-text {
     text-align: justify;
+  }
+}
+
+@media (max-width: 576px) {
+  .section-title {
+    font-size: 28px;
+  }
+
+  .text-secondary-custom {
+    font-size: 14px;
+    padding: 0 12px;
+  }
+
+  .service-icon {
+    width: 65px;
+    height: 65px;
+  }
+
+  .service-card h5 {
+    font-size: 17px;
   }
 }

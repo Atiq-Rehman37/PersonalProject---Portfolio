@@ -1,29 +1,395 @@
+
+/* =========================================
+   HERO SECTION - ATI Q REHMAN
+   Theme: Black + Neon Red
+========================================= */
+
 .herosection {
   min-height: 100vh;
+  width: 100%;
+  position: relative;
   display: flex;
   align-items: center;
-  background: var(--bg-primary);
-  text-align: justify;
+  overflow: hidden;
+  padding: 65px 0;
+  background-color: #080808;
   background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-.highlighted-name {
-  color: var(--accent-primary);
+/* Background Overlay */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    100deg,
+    rgba(0, 0, 0, 0.97) 0%,
+    rgba(10, 0, 3, 0.92) 50%,
+    rgba(0, 0, 0, 0.90) 100%
+  );
 }
+
+.hero-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================
+   LEFT SIDE - CONTENT
+========================================= */
+
+.hero-left {
+  position: relative;
+  z-index: 3;
+}
+
+.hero-left h5 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #b5b5b5;
+}
+
+.hero-title {
+  font-size: clamp(45px, 5vw, 72px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -2px;
+  color: #ffffff;
+}
+
+.hero-title span {
+  color: #ff004f;
+}
+
+.hero-role {
+  color: #ff004f;
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 700;
+  line-height: 1.4;
+  min-height: 45px;
+}
+
+.hero-description {
+  max-width: 650px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: #bdbdbd !important;
+  font-weight: 400;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.herosection .btn {
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 13px 25px;
+  transition: all 0.3s ease;
+}
+
+.herosection .btn-danger {
+  background: #ff004f;
+  border: 1px solid #ff004f;
+  color: #ffffff;
+}
+
+.herosection .btn-danger:hover {
+  background: #d90043;
+  border-color: #d90043;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(255, 0, 79, 0.25);
+}
+
+.herosection .btn-outline-light {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  background: transparent;
+}
+
+.herosection .btn-outline-light:hover {
+  background: #ff004f;
+  border-color: #ff004f;
+  color: #ffffff;
+  transform: translateY(-4px);
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
 
 .stats-section {
-  background: rgba(50, 50, 50, 0.272);
-  border: 1px solid var(--border-color);
-  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 0, 79, 0.20);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.3s ease;
+}
+
+.stats-section:hover {
+  border-color: rgba(255, 0, 79, 0.45);
 }
 
 .stats-section h3 {
-  color: var(--accent-primary);
+  color: #ff004f !important;
+  font-size: 30px;
+  margin-bottom: 5px;
 }
 
-@media screen and (max-width: 768px) {
+.stats-section p {
+  color: #a9a9a9 !important;
+  font-size: 13px;
+}
+
+/* =========================================
+   RIGHT SIDE - PROFILE IMAGE
+========================================= */
+
+.hero-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Image Wrapper + Adjustable Settings */
+
+.hero-image-wrapper {
+  /* SHIRT SHADOW CONTROLS */
+  --shirt-shadow-opacity: 0.35;
+  --shirt-shadow-blur: 25px;
+  --shirt-shadow-width: 65%;
+  --shirt-shadow-height: 38%;
+  --shirt-shadow-position: 18%;
+
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 560px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Red Glow Behind Image */
+
+.hero-image-glow {
+  position: absolute;
+  width: 320px;
+  height: 380px;
+  background: #ff004f;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: 0.20;
+  z-index: 0;
+}
+
+/* Decorative Circle */
+
+.hero-image-decoration {
+  position: absolute;
+  z-index: 1;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgba(255, 0, 79, 0.22);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Transparent Portrait */
+
+.hero-profile-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: contrast(1.06);
+  transition: transform 0.5s ease;
+}
+
+/* =========================================
+   SHADOW DIRECTLY ON THE SHIRT
+========================================= */
+
+.hero-image-wrapper::after {
+  content: "";
+  position: absolute;
+
+  /* Above the image */
+  z-index: 3;
+
+  /* Shirt shadow dimensions */
+  width: var(--shirt-shadow-width);
+  height: var(--shirt-shadow-height);
+
+  /* Shadow positioning */
+  left: 50%;
+  bottom: var(--shirt-shadow-position);
+  transform: translateX(-50%);
+
+  /* Soft dark shading */
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, var(--shirt-shadow-opacity)) 0%,
+    rgba(0, 0, 0, 0.22) 45%,
+    transparent 100%
+  );
+
+  filter: blur(var(--shirt-shadow-blur));
+
+  pointer-events: none;
+}
+
+/* Image Hover Effect */
+
+.hero-image-wrapper:hover .hero-profile-img {
+  transform: translateY(-5px);
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+
+  .herosection {
+    padding: 55px 0;
+  }
+
+  .hero-left {
+    text-align: center;
+  }
+
+  .hero-left h5 {
+    justify-content: center;
+  }
+
   .hero-description {
-    padding: 0px 15px;
-    text-align: justify;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-left > .d-flex {
+    justify-content: center;
+  }
+
+  .hero-right {
+    margin-top: 15px;
+  }
+
+  .hero-image-wrapper {
+    height: 480px;
+    max-width: 380px;
+  }
+
+  .hero-title {
+    font-size: 55px;
+  }
+
+  .stats-section {
+    max-width: 650px;
+    margin: 0 auto;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 576px) {
+
+  .herosection {
+    padding: 45px 0 30px;
+    min-height: auto;
+  }
+
+  .hero-title {
+    font-size: 43px;
+    letter-spacing: -1px;
+  }
+
+  .hero-role {
+    font-size: 21px;
+    min-height: 60px;
+  }
+
+  .hero-left h5 {
+    font-size: 11px;
+    letter-spacing: 1.2px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .herosection .btn {
+    font-size: 13px;
+    padding: 12px 17px;
+  }
+
+  .hero-image-wrapper {
+    height: 390px;
+    max-width: 330px;
+  }
+
+  .hero-image-decoration {
+    width: 260px;
+    height: 260px;
+  }
+
+  .hero-image-glow {
+    width: 230px;
+    height: 280px;
+    filter: blur(100px);
+  }
+
+  .stats-section {
+    padding: 20px 12px !important;
+  }
+
+  .stats-section h3 {
+    font-size: 25px;
+  }
+
+  .stats-section p {
+    font-size: 11px;
+  }
+
+  .hero-image-wrapper {
+    --shirt-shadow-width: 65%;
+    --shirt-shadow-height: 38%;
+    --shirt-shadow-position: 18%;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .hero-role {
+    font-size: 19px;
+  }
+
+  .hero-image-wrapper {
+    height: 340px;
+  }
+
+  .herosection .btn {
+    padding: 11px 13px;
+    font-size: 12px;
   }
 }
