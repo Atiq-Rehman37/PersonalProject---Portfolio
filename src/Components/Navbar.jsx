@@ -1,5 +1,6 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
+import { FaArrowRight } from "react-icons/fa";
 import "./Navbar.css";
 
 const Navbar = () => {
@@ -28,14 +29,14 @@ const Navbar = () => {
           <span className="navbar-toggler-icon"></span>
         </button>
 
-        {/* Navigation */}
+        {/* Navigation Links */}
         <div
           className="collapse navbar-collapse justify-content-center"
           id="navbarNav"
         >
           <ul className="navbar-nav gap-lg-4 text-center">
             <li className="nav-item">
-              <NavLink className="nav-link custom-link" to="/">
+              <NavLink className="nav-link custom-link" to="/" end>
                 Home
               </NavLink>
             </li>
@@ -64,19 +65,19 @@ const Navbar = () => {
               </a>
             </li>
 
-            {/* Mobile Button */}
+            {/* Mobile Hire Button */}
             <li className="nav-item d-lg-none mt-3">
               <a href="#contact" className="btn hire-btn">
-                Hire Me
+                Hire Me <FaArrowRight />
               </a>
             </li>
           </ul>
         </div>
 
-        {/* Desktop Button */}
+        {/* Desktop Hire Button */}
         <div className="d-none d-lg-block">
           <a href="#contact" className="btn hire-btn">
-            Hire Me
+            Hire Me <FaArrowRight />
           </a>
         </div>
       </div>

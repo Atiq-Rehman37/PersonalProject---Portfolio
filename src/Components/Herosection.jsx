@@ -1,14 +1,14 @@
 import { TypeAnimation } from "react-type-animation";
-import { FaCircle, FaDownload, FaArrowRight } from "react-icons/fa";
+import { FaCircle, FaDownload, FaArrowRight, FaCode } from "react-icons/fa";
 import { motion } from "framer-motion";
 import "./Herosection.css";
 
 const Herosection = () => {
   const stats = [
-    { num: "10+", label: "Projects Completed" },
+    { num: "10+", label: "Projects Built" },
     { num: "12+", label: "Technologies" },
     { num: "1+", label: "Years Learning" },
-    { num: "AI", label: "Automation" },
+    { num: "AI", label: "Automation Focus" },
   ];
 
   return (
@@ -19,110 +19,117 @@ const Herosection = () => {
       <div className="hero-overlay"></div>
 
       <div className="container position-relative hero-container">
-        <div className="row align-items-center g-5">
-          {/* LEFT SIDE - ALL DETAILS */}
+        <div className="row align-items-center g-4">
+          {/* LEFT CONTENT */}
           <motion.div
             className="col-lg-7 hero-left"
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9 }}
+            transition={{ duration: 0.8 }}
           >
-            <motion.h5
-              className="text-uppercase text-white-50 mb-4 d-flex align-items-center gap-2"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-            >
-              <FaCircle size={10} color="#ff004f" />
-              Hello, Welcome To My Portfolio
-            </motion.h5>
+            <div className="hero-kicker">
+              <FaCircle />
+              <span>WELCOME TO MY PORTFOLIO</span>
+            </div>
 
-            <h1 className="hero-title fw-bold mb-3">
-              I'm Atiq <span>Rehman</span>
+            <p className="hero-intro">Hello, I'm</p>
+
+            <h1 className="hero-title">
+              Atiq <span>Rehman.</span>
             </h1>
 
-            <h2 className="hero-role mb-4">
-              <TypeAnimation
-                sequence={[
-                  "MERN Stack Developer",
-                  2000,
-                  "AI Automation Developer",
-                  2000,
-                  "Full Stack Developer",
-                  2000,
-                  "AI Solutions Developer",
-                  2000,
-                ]}
-                speed={50}
-                repeat={Infinity}
-              />
-            </h2>
+            <div className="hero-role-wrapper">
+              <FaCode className="hero-code-icon" />
+              <h2 className="hero-role">
+                <TypeAnimation
+                  sequence={[
+                    "MERN Stack Developer",
+                    2000,
+                    "AI Automation Developer",
+                    2000,
+                    "Full Stack Developer",
+                    2000,
+                    "AI Solutions Developer",
+                    2000,
+                  ]}
+                  speed={50}
+                  repeat={Infinity}
+                />
+              </h2>
+            </div>
 
-            <p className="hero-description text-white-50 mb-4">
-              I build modern, scalable web applications and intelligent
-              automation solutions. Working with the MERN Stack, AI
-              integrations, and n8n to create full-stack applications, AI
-              chatbots, voice agents, and automated workflows.
+            <p className="hero-description">
+              I build full-stack web applications and AI-powered automation
+              solutions using the MERN Stack, n8n, and modern AI technologies.
+              From scalable web platforms to intelligent chatbots and voice
+              agents, I turn ideas into practical digital solutions.
             </p>
 
-            {/* BUTTONS */}
-            <div className="d-flex gap-3 flex-wrap mb-5">
-              <a href="#projects" className="btn btn-danger px-4 py-3">
-                View My Projects <FaArrowRight className="ms-2" />
+            <div className="hero-buttons">
+              <a href="#projects" className="btn-primary-custom">
+                Explore My Work
+                <FaArrowRight />
               </a>
 
               <a
                 href="/Atiq_Rehman MERN Stack Developer.pdf"
-                className="btn btn-outline-light px-4 py-3"
+                className="btn-outline-custom hero-cv-btn"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <FaDownload className="me-2" />
+                <FaDownload />
                 Download CV
               </a>
             </div>
 
-            {/* STATISTICS */}
+            {/* STATS */}
             <motion.div
-              className="stats-section py-4 px-3 rounded-4"
-              initial={{ opacity: 0, y: 30 }}
+              className="stats-section"
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7, duration: 0.8 }}
+              transition={{ delay: 0.6, duration: 0.7 }}
             >
-              <div className="row g-3">
+              <div className="row g-0">
                 {stats.map((item, index) => (
                   <motion.div
                     key={index}
-                    className="col-6 col-md-3"
-                    whileHover={{ y: -5 }}
+                    className="col-6 col-md-3 stat-item"
+                    whileHover={{ y: -4 }}
                   >
-                    <h3 className="fw-bold text-danger">{item.num}</h3>
-                    <p className="mb-0 text-white-50 small">{item.label}</p>
+                    <h3>{item.num}</h3>
+                    <p>{item.label}</p>
                   </motion.div>
                 ))}
               </div>
             </motion.div>
           </motion.div>
 
-          {/* RIGHT SIDE - YOUR IMAGE */}
-
-          {/* RIGHT SIDE - PROFILE IMAGE */}
+          {/* RIGHT PORTRAIT */}
           <motion.div
             className="col-lg-5 hero-right"
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1 }}
           >
             <div className="hero-image-wrapper">
               <div className="hero-image-glow"></div>
 
-              <img
-                src="/atiq-portrait.webp"
-                alt="Atiq Rehman - MERN Stack & AI Automation Developer"
-                className="hero-profile-img"
-              />
+              <div className="hero-image-ring"></div>
 
-              <div className="hero-image-decoration"></div>
+              <div className="hero-image-frame">
+                <img
+                  src="/atiq-portrait.webp"
+                  alt="Atiq Rehman - MERN Stack and AI Automation Developer"
+                  className="hero-profile-img"
+                />
+              </div>
+
+              <div className="hero-image-tag">
+                <span className="hero-tag-dot"></span>
+                MERN STACK <span>·</span> AI AUTOMATION
+              </div>
+
+              <div className="hero-image-corner"></div>
             </div>
           </motion.div>
         </div>

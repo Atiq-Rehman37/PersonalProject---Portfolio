@@ -1,50 +1,173 @@
+
+/* =====================================
+   TECH STACK SECTION
+===================================== */
+
 .tech-section {
+  position: relative;
+  padding: 100px 0;
   background: var(--bg-primary);
-  color: white;
+  color: var(--text-primary);
 }
 
+/* =====================================
+   SECTION HEADING
+===================================== */
+
+.tech-heading {
+  margin-bottom: 55px;
+}
+
+.tech-section .section-subtitle {
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.tech-section .section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.tech-section .section-title span {
+  color: var(--accent-primary);
+}
+
+.tech-description {
+  max-width: 650px;
+  margin: 0 auto;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =====================================
+   TECHNOLOGY CARDS
+===================================== */
+
 .tech-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 155px;
+  padding: 28px 18px;
+
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
-  padding: 30px 20px;
+  border-radius: 12px;
+
   text-align: center;
-  transition: 0.3s ease;
-  cursor: pointer;
+  cursor: default;
+
+  transition: var(--transition);
 }
 
 .tech-card:hover {
-  border-color: var(--accent-primary);
+  background: var(--bg-card-hover);
+  border-color: rgba(230, 57, 70, 0.5);
   box-shadow: var(--glow-red);
 }
 
+/* =====================================
+   ICON
+===================================== */
+
+.tech-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 62px;
+  height: 62px;
+
+  margin-bottom: 16px;
+
+  background: rgba(230, 57, 70, 0.09);
+  border: 1px solid rgba(230, 57, 70, 0.16);
+  border-radius: 12px;
+
+  transition: var(--transition);
+}
+
 .tech-icon {
+  font-size: 32px;
   color: var(--accent-primary);
-  transition: 0.3s ease;
+  transition: var(--transition);
+}
+
+.tech-card:hover .tech-icon-wrapper {
+  background: rgba(230, 57, 70, 0.16);
+  border-color: rgba(230, 57, 70, 0.4);
 }
 
 .tech-card:hover .tech-icon {
-  transform: scale(1.15);
+  transform: scale(1.12);
 }
+
+/* =====================================
+   TECHNOLOGY NAME
+===================================== */
 
 .tech-card h6 {
-  color: white;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-}
-
-.section-subtitle {
-  color: var(--accent-primary);
-  letter-spacing: 2px;
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
   font-size: 14px;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.3px;
 }
 
-.section-title {
-  font-weight: 800;
-  text-transform: uppercase;
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 991px) {
+  .tech-section {
+    padding: 80px 0;
+  }
+
+  .tech-heading {
+    margin-bottom: 45px;
+  }
 }
 
-.section-title span {
-  color: var(--accent-primary);
+@media (max-width: 576px) {
+  .tech-section {
+    padding: 60px 0;
+  }
+
+  .tech-heading {
+    margin-bottom: 35px;
+  }
+
+  .tech-description {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  .tech-card {
+    min-height: 140px;
+    padding: 22px 12px;
+  }
+
+  .tech-icon-wrapper {
+    width: 55px;
+    height: 55px;
+  }
+
+  .tech-icon {
+    font-size: 28px;
+  }
+
+  .tech-card h6 {
+    font-size: 13px;
+  }
 }

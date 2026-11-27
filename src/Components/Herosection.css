@@ -1,8 +1,7 @@
 
-/* =========================================
-   HERO SECTION - ATI Q REHMAN
-   Theme: Black + Neon Red
-========================================= */
+/* =====================================
+   HERO SECTION
+===================================== */
 
 .herosection {
   min-height: 100vh;
@@ -11,24 +10,28 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  padding: 65px 0;
-  background-color: #080808;
+  padding: 50px 0 70px;
+  background-color: var(--bg-primary);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
-/* Background Overlay */
 .hero-overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    100deg,
-    rgba(0, 0, 0, 0.97) 0%,
-    rgba(10, 0, 3, 0.92) 50%,
-    rgba(0, 0, 0, 0.90) 100%
-  );
+  background:
+    radial-gradient(
+      circle at 80% 45%,
+      rgba(230, 57, 70, 0.09),
+      transparent 35%
+    ),
+    linear-gradient(
+      100deg,
+      rgba(5, 5, 5, 0.97),
+      rgba(5, 5, 5, 0.88)
+    );
 }
 
 .hero-container {
@@ -36,238 +39,298 @@
   z-index: 2;
 }
 
-/* =========================================
-   LEFT SIDE - CONTENT
-========================================= */
+/* =====================================
+   LEFT CONTENT
+===================================== */
 
 .hero-left {
   position: relative;
   z-index: 3;
 }
 
-.hero-left h5 {
-  font-size: 14px;
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--accent-secondary);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 2px;
-  color: #b5b5b5;
+  margin-bottom: 28px;
+}
+
+.hero-kicker svg {
+  font-size: 9px;
+  animation: heroPulse 1.8s infinite;
+}
+
+@keyframes heroPulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.hero-intro {
+  color: var(--text-secondary);
+  font-size: 20px;
+  margin-bottom: 3px;
+  font-family: var(--font-heading, sans-serif);
 }
 
 .hero-title {
-  font-size: clamp(45px, 5vw, 72px);
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(52px, 6vw, 82px);
   font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -2px;
-  color: #ffffff;
+  line-height: 1.08;
+  letter-spacing: -3px;
+  color: var(--text-primary);
+  margin-bottom: 22px;
 }
 
 .hero-title span {
-  color: #ff004f;
+  color: var(--accent-primary);
+}
+
+.hero-role-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  min-height: 42px;
+}
+
+.hero-code-icon {
+  color: var(--accent-primary);
+  font-size: 20px;
+  flex-shrink: 0;
 }
 
 .hero-role {
-  color: #ff004f;
-  font-size: clamp(22px, 2.5vw, 32px);
-  font-weight: 700;
-  line-height: 1.4;
-  min-height: 45px;
+  color: var(--accent-secondary);
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(21px, 2.5vw, 30px);
+  font-weight: 600;
+  margin: 0;
 }
 
 .hero-description {
-  max-width: 650px;
-  font-size: 17px;
-  line-height: 1.8;
-  color: #bdbdbd !important;
-  font-weight: 400;
+  max-width: 610px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 32px;
 }
 
-/* =========================================
+/* =====================================
    BUTTONS
-========================================= */
+===================================== */
 
-.herosection .btn {
-  border-radius: 8px;
-  font-size: 15px;
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 45px;
+}
+
+.hero-buttons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 14px;
   font-weight: 600;
-  padding: 13px 25px;
-  transition: all 0.3s ease;
+  padding: 14px 23px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: var(--transition);
 }
 
-.herosection .btn-danger {
-  background: #ff004f;
-  border: 1px solid #ff004f;
-  color: #ffffff;
+.hero-buttons .btn-primary-custom {
+  background: var(--gradient-primary);
+  color: var(--text-primary);
 }
 
-.herosection .btn-danger:hover {
-  background: #d90043;
-  border-color: #d90043;
+.hero-buttons .btn-primary-custom:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(255, 0, 79, 0.25);
+  box-shadow: var(--glow-red-strong);
 }
 
-.herosection .btn-outline-light {
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  color: #ffffff;
+.hero-buttons .btn-outline-custom {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text-primary);
   background: transparent;
 }
 
-.herosection .btn-outline-light:hover {
-  background: #ff004f;
-  border-color: #ff004f;
-  color: #ffffff;
+.hero-buttons .btn-outline-custom:hover {
+  border-color: var(--accent-primary);
+  background: rgba(230, 57, 70, 0.1);
   transform: translateY(-4px);
 }
 
-/* =========================================
+/* =====================================
    STATISTICS
-========================================= */
+===================================== */
 
 .stats-section {
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 0, 79, 0.20);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: border-color 0.3s ease;
+  max-width: 650px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
 }
 
-.stats-section:hover {
-  border-color: rgba(255, 0, 79, 0.45);
+.stat-item {
+  padding: 8px 12px;
+  transition: var(--transition);
 }
 
-.stats-section h3 {
-  color: #ff004f !important;
+.stat-item h3 {
+  color: var(--accent-primary);
+  font-family: var(--font-heading, sans-serif);
   font-size: 30px;
-  margin-bottom: 5px;
+  font-weight: 700;
+  margin-bottom: 4px;
 }
 
-.stats-section p {
-  color: #a9a9a9 !important;
-  font-size: 13px;
+.stat-item p {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin: 0;
 }
 
-/* =========================================
-   RIGHT SIDE - PROFILE IMAGE
-========================================= */
+/* =====================================
+   RIGHT PORTRAIT
+===================================== */
 
 .hero-right {
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  z-index: 2;
 }
 
-/* Image Wrapper + Adjustable Settings */
-
 .hero-image-wrapper {
-  /* SHIRT SHADOW CONTROLS */
-  --shirt-shadow-opacity: 0.35;
-  --shirt-shadow-blur: 25px;
-  --shirt-shadow-width: 65%;
-  --shirt-shadow-height: 38%;
-  --shirt-shadow-position: 18%;
-
   position: relative;
   width: 100%;
   max-width: 440px;
-  height: 560px;
+  height: 570px;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 }
 
-/* Red Glow Behind Image */
+/* Red background lighting */
 
 .hero-image-glow {
   position: absolute;
-  width: 320px;
+  width: 300px;
   height: 380px;
-  background: #ff004f;
   border-radius: 50%;
-  filter: blur(130px);
-  opacity: 0.20;
+  background: var(--accent-primary);
+  filter: blur(120px);
+  opacity: 0.2;
   z-index: 0;
 }
 
-/* Decorative Circle */
+/* Decorative ring */
 
-.hero-image-decoration {
+.hero-image-ring {
   position: absolute;
-  z-index: 1;
-  width: 350px;
-  height: 350px;
-  border: 1px solid rgba(255, 0, 79, 0.22);
+  width: 340px;
+  height: 340px;
+  border: 1px solid rgba(230, 57, 70, 0.25);
   border-radius: 50%;
-  pointer-events: none;
+  z-index: 0;
 }
 
-/* Transparent Portrait */
+/* Image frame */
 
-.hero-profile-img {
+.hero-image-frame {
   position: relative;
   z-index: 2;
   width: 100%;
   height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hero-profile-img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  filter: contrast(1.06);
-  transition: transform 0.5s ease;
+  filter: contrast(1.05);
+  transition: var(--transition);
 }
-
-/* =========================================
-   SHADOW DIRECTLY ON THE SHIRT
-========================================= */
-
-.hero-image-wrapper::after {
-  content: "";
-  position: absolute;
-
-  /* Above the image */
-  z-index: 3;
-
-  /* Shirt shadow dimensions */
-  width: var(--shirt-shadow-width);
-  height: var(--shirt-shadow-height);
-
-  /* Shadow positioning */
-  left: 50%;
-  bottom: var(--shirt-shadow-position);
-  transform: translateX(-50%);
-
-  /* Soft dark shading */
-  background: radial-gradient(
-    ellipse at center,
-    rgba(0, 0, 0, var(--shirt-shadow-opacity)) 0%,
-    rgba(0, 0, 0, 0.22) 45%,
-    transparent 100%
-  );
-
-  filter: blur(var(--shirt-shadow-blur));
-
-  pointer-events: none;
-}
-
-/* Image Hover Effect */
 
 .hero-image-wrapper:hover .hero-profile-img {
-  transform: translateY(-5px);
+  transform: translateY(-7px);
 }
 
-/* =========================================
-   TABLET RESPONSIVE
-========================================= */
+/* Image label */
+
+.hero-image-tag {
+  position: absolute;
+  z-index: 4;
+  bottom: 35px;
+  right: -5px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 16px;
+  background: rgba(17, 17, 17, 0.88);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  backdrop-filter: blur(12px);
+  color: var(--text-secondary);
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.hero-image-tag > span:not(.hero-tag-dot) {
+  color: var(--accent-primary);
+}
+
+.hero-tag-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--accent-primary);
+  border-radius: 50%;
+  box-shadow: var(--glow-red);
+}
+
+/* Corner decoration */
+
+.hero-image-corner {
+  position: absolute;
+  z-index: 1;
+  top: 60px;
+  right: 5px;
+  width: 75px;
+  height: 75px;
+  border-top: 2px solid var(--accent-primary);
+  border-right: 2px solid var(--accent-primary);
+  opacity: 0.65;
+}
+
+/* =====================================
+   TABLET
+===================================== */
 
 @media (max-width: 991px) {
-
   .herosection {
-    padding: 55px 0;
+    padding: 85px 0 55px;
   }
 
   .hero-left {
     text-align: center;
   }
 
-  .hero-left h5 {
+  .hero-role-wrapper,
+  .hero-buttons {
     justify-content: center;
   }
 
@@ -276,120 +339,134 @@
     margin-right: auto;
   }
 
-  .hero-left > .d-flex {
-    justify-content: center;
-  }
-
   .hero-right {
     margin-top: 15px;
   }
 
   .hero-image-wrapper {
+    max-width: 390px;
     height: 480px;
-    max-width: 380px;
-  }
-
-  .hero-title {
-    font-size: 55px;
   }
 
   .stats-section {
-    max-width: 650px;
     margin: 0 auto;
   }
+
+  .hero-image-tag {
+    right: 0;
+  }
 }
 
-/* =========================================
-   MOBILE RESPONSIVE
-========================================= */
+/* =====================================
+   MOBILE
+===================================== */
 
 @media (max-width: 576px) {
-
   .herosection {
-    padding: 45px 0 30px;
     min-height: auto;
+    padding: 75px 0 35px;
+  }
+
+  .hero-kicker {
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    margin-bottom: 22px;
+  }
+
+  .hero-intro {
+    font-size: 17px;
   }
 
   .hero-title {
-    font-size: 43px;
-    letter-spacing: -1px;
-  }
-
-  .hero-role {
-    font-size: 21px;
-    min-height: 60px;
-  }
-
-  .hero-left h5 {
-    font-size: 11px;
-    letter-spacing: 1.2px;
-  }
-
-  .hero-description {
-    font-size: 15px;
-    line-height: 1.7;
-  }
-
-  .herosection .btn {
-    font-size: 13px;
-    padding: 12px 17px;
-  }
-
-  .hero-image-wrapper {
-    height: 390px;
-    max-width: 330px;
-  }
-
-  .hero-image-decoration {
-    width: 260px;
-    height: 260px;
-  }
-
-  .hero-image-glow {
-    width: 230px;
-    height: 280px;
-    filter: blur(100px);
-  }
-
-  .stats-section {
-    padding: 20px 12px !important;
-  }
-
-  .stats-section h3 {
-    font-size: 25px;
-  }
-
-  .stats-section p {
-    font-size: 11px;
-  }
-
-  .hero-image-wrapper {
-    --shirt-shadow-width: 65%;
-    --shirt-shadow-height: 38%;
-    --shirt-shadow-position: 18%;
-  }
-}
-
-/* =========================================
-   SMALL MOBILE
-========================================= */
-
-@media (max-width: 380px) {
-
-  .hero-title {
-    font-size: 36px;
+    font-size: 46px;
+    letter-spacing: -2px;
   }
 
   .hero-role {
     font-size: 19px;
   }
 
+  .hero-role-wrapper {
+    min-height: 50px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .hero-buttons {
+    gap: 12px;
+    margin-bottom: 35px;
+  }
+
+  .hero-buttons a {
+    padding: 12px 16px;
+    font-size: 12px;
+  }
+
+  .stats-section {
+    padding: 15px 0;
+  }
+
+  .stat-item h3 {
+    font-size: 25px;
+  }
+
+  .stat-item p {
+    font-size: 11px;
+  }
+
+  .hero-image-wrapper {
+    max-width: 320px;
+    height: 390px;
+  }
+
+  .hero-image-ring {
+    width: 250px;
+    height: 250px;
+  }
+
+  .hero-image-glow {
+    width: 220px;
+    height: 270px;
+    filter: blur(95px);
+  }
+
+  .hero-image-tag {
+    bottom: 20px;
+    right: -5px;
+    padding: 9px 11px;
+    font-size: 8px;
+  }
+
+  .hero-image-corner {
+    top: 40px;
+    right: 0;
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 380px) {
+  .hero-title {
+    font-size: 39px;
+  }
+
+  .hero-role {
+    font-size: 17px;
+  }
+
   .hero-image-wrapper {
     height: 340px;
   }
 
-  .herosection .btn {
-    padding: 11px 13px;
-    font-size: 12px;
+  .hero-buttons a {
+    padding: 11px 12px;
+    font-size: 11px;
   }
 }

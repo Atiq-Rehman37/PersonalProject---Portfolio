@@ -1,3 +1,8 @@
+
+/* =====================================
+   GLOBAL THEME VARIABLES
+===================================== */
+
 :root {
   /* Backgrounds */
   --bg-primary: #050505;
@@ -24,8 +29,12 @@
 
   /* Gradients */
   --gradient-primary: linear-gradient(135deg, #e63946, #ff4d5a);
-
   --gradient-dark: linear-gradient(180deg, #050505, #0d0d0d);
+
+  /* Typography */
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
 
   /* Radius */
   --radius: 12px;
@@ -34,41 +43,70 @@
   --transition: all 0.3s ease;
 }
 
-/* Global Reset */
+
+/* =====================================
+   GLOBAL RESET
+===================================== */
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-html,
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
 body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
   overflow-x: hidden;
   width: 100%;
 }
 
 #root {
   overflow-x: hidden;
+  width: 100%;
 }
 
-html {
-  scroll-behavior: smooth;
+
+/* =====================================
+   GLOBAL TYPOGRAPHY
+===================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.section-title,
+.hero-title {
+  font-family: var(--font-heading);
 }
 
-body {
-  background: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: "Inter", sans-serif;
-  overflow-x: hidden;
+.hero-role,
+.section-subtitle,
+.tech-label {
+  font-family: var(--font-mono);
 }
 
-/* Sections */
+
+/* =====================================
+   GLOBAL SECTIONS
+===================================== */
 
 section {
   padding: 100px 0;
 }
 
-/* Cards */
+
+/* =====================================
+   GLASS CARDS
+===================================== */
 
 .glass-card {
   background: rgba(255, 255, 255, 0.03);
@@ -83,11 +121,14 @@ section {
   box-shadow: var(--glow-red);
 }
 
-/* Buttons */
+
+/* =====================================
+   GLOBAL BUTTONS
+===================================== */
 
 .btn-primary-custom {
   background: var(--gradient-primary);
-  color: white;
+  color: var(--text-primary);
   border: none;
   padding: 12px 28px;
   border-radius: 8px;
@@ -107,14 +148,18 @@ section {
   padding: 12px 28px;
   border-radius: 8px;
   transition: var(--transition);
+  text-decoration: none;
 }
 
 .btn-outline-custom:hover {
   background: var(--accent-primary);
-  color: white;
+  color: var(--text-primary);
 }
 
-/* Titles */
+
+/* =====================================
+   SECTION TITLES
+===================================== */
 
 .section-title {
   font-size: 3rem;
@@ -130,13 +175,19 @@ section {
   color: var(--accent-primary);
 }
 
-/* Text */
+
+/* =====================================
+   TEXT UTILITIES
+===================================== */
 
 .text-secondary-custom {
   color: var(--text-secondary);
 }
 
-/* Portfolio Cards */
+
+/* =====================================
+   PORTFOLIO CARDS
+===================================== */
 
 .portfolio-card {
   background: var(--bg-card);
@@ -151,7 +202,10 @@ section {
   box-shadow: var(--glow-red);
 }
 
-/* Navbar */
+
+/* =====================================
+   NAVBAR
+===================================== */
 
 .navbar {
   background: rgba(5, 5, 5, 0.85);
@@ -160,20 +214,24 @@ section {
 
 .nav-link {
   color: var(--text-secondary);
+  transition: var(--transition);
 }
 
 .nav-link:hover {
   color: var(--accent-primary);
 }
 
-/* Scrollbar */
+
+/* =====================================
+   SCROLLBAR
+===================================== */
 
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #050505;
+  background: var(--bg-primary);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -183,4 +241,29 @@ section {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-secondary);
+}
+
+
+/* =====================================
+   RESPONSIVE GLOBAL STYLES
+===================================== */
+
+@media (max-width: 768px) {
+  section {
+    padding: 75px 0;
+  }
+
+  .section-title {
+    font-size: 2.3rem;
+  }
+}
+
+@media (max-width: 576px) {
+  section {
+    padding: 60px 0;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
 }
