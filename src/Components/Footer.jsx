@@ -13,22 +13,30 @@ const Footer = () => {
     {
       href: "tel:+923427621056",
       Icon: FaPhoneAlt,
+      label: "Call me",
     },
     {
       href: "https://github.com/Atiq-Rehman37",
       Icon: FaGithub,
+      label: "GitHub",
+      external: true,
     },
     {
       href: "https://www.linkedin.com/in/atiq-rehman-react-developer/",
       Icon: FaLinkedinIn,
+      label: "LinkedIn",
+      external: true,
     },
     {
       href: "https://wa.me/923427621056",
       Icon: FaWhatsapp,
+      label: "WhatsApp",
+      external: true,
     },
     {
       href: "mailto:atiq0046@gmail.com",
       Icon: FaEnvelope,
+      label: "Email",
     },
   ];
 
@@ -41,17 +49,20 @@ const Footer = () => {
           </h2>
 
           <p className="footer-text">
-            MERN Stack Developer specializing in modern web applications,
-            AI-powered solutions, REST APIs, and scalable business systems.
+            MERN Stack Developer and AI Automation Developer building modern web
+            applications, intelligent chatbots, voice agents, and workflow
+            automation solutions.
           </p>
 
           <div className="social-links">
-            {socialLinks.map(({ href, Icon }, index) => (
+            {socialLinks.map(({ href, Icon, label, external }) => (
               <a
-                key={index}
+                key={label}
                 href={href}
-                target="_blank"
-                rel="noopener noreferrer"
+                aria-label={label}
+                title={label}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
                 className="social-icon"
               >
                 <Icon />
@@ -62,8 +73,11 @@ const Footer = () => {
           <div className="footer-divider"></div>
 
           <p className="copyright">
-            © 2026 Atiq Rehman. Built with React.js, Bootstrap & MERN Stack
-            Technologies.
+            © {new Date().getFullYear()} Atiq Rehman. All Rights Reserved.
+          </p>
+
+          <p className="footer-credit">
+            Built with React.js, Bootstrap & Passion.
           </p>
         </div>
       </div>

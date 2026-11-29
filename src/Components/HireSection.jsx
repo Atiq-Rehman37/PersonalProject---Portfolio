@@ -17,14 +17,14 @@ const HireSection = () => {
           <p className="section-subtitle mb-3">— LET'S WORK TOGETHER</p>
 
           <h2 className="hire-title">
-            Ready To Build Your Next
-            <span> Digital Solution?</span>
+            Have an Idea?
+            <span> Let's Build It Together.</span>
           </h2>
 
           <p className="hire-text">
-            Whether you need a MERN Stack application, AI-powered solution,
-            business dashboard,E-commerce platform, or custom web system, I'm
-            ready to help bring your ideas to life.
+            Need a modern web application, business dashboard, e-commerce
+            platform, AI chatbot, or voice automation solution? Let's discuss
+            your project and turn your idea into a practical digital solution.
           </p>
 
           <div className="d-flex justify-content-center flex-wrap gap-3 mt-4">

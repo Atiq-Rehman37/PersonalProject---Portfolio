@@ -58,7 +58,7 @@ const Herosection = () => {
               </h2>
             </div>
 
-            <p className="hero-description">
+            <p className="hero-description" style={{ textAlign: "justify" }}>
               I build full-stack web applications and AI-powered automation
               solutions using the MERN Stack, n8n, and modern AI technologies.
               From scalable web platforms to intelligent chatbots and voice

@@ -1,12 +1,18 @@
+
 .contact-section {
   background: var(--bg-primary);
+  padding: 90px 0 !important;
 }
 
 .contact-intro {
   color: var(--text-secondary);
   max-width: 700px;
   margin: auto;
+  line-height: 1.8;
+  font-size: 15px;
 }
+
+/* Contact Information Card */
 
 .contact-card {
   background: var(--bg-card);
@@ -14,11 +20,18 @@
   border-radius: 20px;
   padding: 35px;
   height: 100%;
+  transition: var(--transition);
+}
+
+.contact-card:hover,
+.contact-form:hover {
+  border-color: rgba(230, 57, 70, 0.4);
 }
 
 .contact-card h4 {
-  color: white;
+  color: var(--text-primary);
   font-weight: 700;
+  font-family: var(--font-heading);
 }
 
 .contact-item {
@@ -26,27 +39,44 @@
   align-items: center;
   gap: 15px;
   margin-bottom: 25px;
-
   color: var(--text-secondary);
+  text-decoration: none;
+  transition: var(--transition);
+  overflow-wrap: anywhere;
+}
+
+.contact-item:last-child {
+  margin-bottom: 0;
 }
 
 .contact-item svg {
   color: var(--accent-primary);
   font-size: 20px;
+  flex-shrink: 0;
 }
+
+a.contact-item:hover {
+  color: var(--accent-primary);
+  transform: translateX(5px);
+}
+
+/* Contact Form */
 
 .contact-form {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 20px;
   padding: 35px;
+  transition: var(--transition);
 }
 
 .custom-input {
-  background: #111111 !important;
+  background: var(--bg-secondary) !important;
   border: 1px solid var(--border-color) !important;
-  color: white !important;
+  color: var(--text-primary) !important;
   padding: 14px !important;
+  border-radius: 10px !important;
+  font-family: var(--font-body);
 }
 
 .custom-input::placeholder {
@@ -56,7 +86,10 @@
 .custom-input:focus {
   box-shadow: var(--glow-red) !important;
   border-color: var(--accent-primary) !important;
-  background: #111111 !important;
+}
+
+.custom-input:disabled {
+  opacity: 0.6;
 }
 
 .contact-btn {
@@ -66,17 +99,39 @@
   padding: 14px 30px;
   border-radius: 10px;
   font-weight: 600;
-  transition: 0.3s;
+  transition: var(--transition);
 }
 
-.contact-btn:hover {
+.contact-btn:hover:not(:disabled) {
   box-shadow: var(--glow-red-strong);
   transform: translateY(-2px);
 }
 
+.contact-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+
 @media (max-width: 768px) {
+  .contact-section {
+    padding: 60px 0 !important;
+  }
+
   .contact-card,
   .contact-form {
     padding: 25px;
+  }
+}
+
+@media (max-width: 576px) {
+  .contact-intro {
+    font-size: 14px;
+    padding: 0 12px;
+  }
+
+  .contact-item {
+    font-size: 14px;
   }
 }

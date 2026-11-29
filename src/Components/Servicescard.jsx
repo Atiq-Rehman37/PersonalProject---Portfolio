@@ -7,22 +7,22 @@ const services = [
   {
     icon: <FaCode size={35} />,
     title: "Full Stack Web Development",
-    text: "Building modern, responsive, and scalable web applications using React.js, Node.js, Express.js, and MongoDB with seamless frontend and backend integration.",
+    text: "Building responsive, user-friendly, and scalable web applications using React.js, Node.js, Express.js, and MongoDB, with seamless frontend and backend integration.",
   },
   {
     icon: <FaRobot size={35} />,
     title: "AI Automation & Chatbots",
-    text: "Creating intelligent AI chatbots and automated workflows using n8n, connecting AI models, WhatsApp, Telegram, and business tools to automate daily tasks.",
+    text: "Automating business workflows and building intelligent chatbots using n8n, AI models, WhatsApp, Telegram, and third-party business tools.",
   },
   {
     icon: <FaMicrophone size={35} />,
     title: "AI Voice Agents",
-    text: "Developing AI-powered voice assistants using ElevenLabs to handle customer inquiries, automate conversations, and streamline appointment booking.",
+    text: "Creating AI-powered voice agents using ElevenLabs to handle customer inquiries, manage conversations, and automate appointment booking.",
   },
   {
     icon: <FaPlug size={35} />,
     title: "API Development & Integration",
-    text: "Developing secure REST APIs and integrating third-party services, AI models, databases, and external platforms to build connected applications.",
+    text: "Developing REST APIs and integrating third-party services, AI models, databases, and external platforms to connect applications and automate processes.",
   },
 ];
 
@@ -30,7 +30,6 @@ const Servicescard = () => {
   return (
     <section className="services-section py-5" id="services">
       <div className="container">
-        {/* Section Heading */}
         <motion.div
           className="text-center mb-5"
           initial={{ opacity: 0, y: 25 }}
@@ -45,12 +44,11 @@ const Servicescard = () => {
           </h2>
 
           <p className="text-secondary-custom">
-            Building full-stack applications and intelligent AI automation
-            solutions to help businesses work smarter.
+            I build modern web applications and AI-powered automation solutions
+            that help businesses improve efficiency and grow.
           </p>
         </motion.div>
 
-        {/* Services Cards */}
         <div className="row g-4">
           {services.map((service, index) => (
             <div className="col-md-6 col-lg-3" key={index}>

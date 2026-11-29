@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { FaEnvelope, FaWhatsapp, FaLinkedinIn, FaGithub } from "react-icons/fa";
-import { FaLocationPinLock } from "react-icons/fa6";
+import { FaLocationDot } from "react-icons/fa6";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import Swal from "sweetalert2";
@@ -11,7 +11,6 @@ const ContactSection = () => {
 
   const sendEmail = async (e) => {
     e.preventDefault();
-
     setLoading(true);
 
     try {
@@ -25,7 +24,7 @@ const ContactSection = () => {
       Swal.fire({
         icon: "success",
         title: "Message Sent Successfully!",
-        text: "Thank you for contacting me. I will get back to you soon.",
+        text: "Thank you for reaching out. I'll get back to you soon.",
         background: "#111111",
         color: "#ffffff",
         confirmButtonColor: "#e63946",
@@ -33,7 +32,7 @@ const ContactSection = () => {
 
       e.target.reset();
     } catch (error) {
-      console.error(error);
+      console.error("EmailJS Error:", error);
 
       Swal.fire({
         icon: "error",
@@ -43,15 +42,15 @@ const ContactSection = () => {
         color: "#ffffff",
         confirmButtonColor: "#e63946",
       });
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   return (
     <section className="contact-section py-5" id="contact">
       <div className="container">
-        {/* Header */}
+        {/* Section Heading */}
         <motion.div
           className="text-center mb-5"
           initial={{ opacity: 0, y: 40 }}
@@ -59,54 +58,82 @@ const ContactSection = () => {
           transition={{ duration: 0.7 }}
           viewport={{ once: true }}
         >
-          <p className="section-subtitle">— CONTACT US</p>
+          <p className="section-subtitle">— GET IN TOUCH</p>
 
           <h2 className="section-title text-white">
-            LET'S WORK <span>TOGETHER</span>
+            LET'S START A <span>CONVERSATION</span>
           </h2>
 
           <p className="contact-intro">
-            Have a project idea, startup, business website, or AI solution in
-            mind? Let's discuss how we can build it.
+            Have a project in mind or looking for a developer to bring your
+            ideas to life? Feel free to reach out. I'd love to hear from you.
           </p>
         </motion.div>
 
         <div className="row g-4">
-          {/* Contact Info */}
+          {/* Contact Information */}
           <div className="col-lg-5">
-            <div className="contact-card">
-              <h4 className="mb-4">Get In Touch</h4>
+            <motion.div
+              className="contact-card"
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
+              <h4 className="mb-4">Let's Connect</h4>
 
-              <div className="contact-item">
+              <a href="mailto:atiq0046@gmail.com" className="contact-item">
                 <FaEnvelope />
                 <span>atiq0046@gmail.com</span>
-              </div>
+              </a>
 
-              <div className="contact-item">
+              <a
+                href="https://wa.me/923427621056"
+                target="_blank"
+                rel="noreferrer"
+                className="contact-item"
+              >
                 <FaWhatsapp />
                 <span>+92 342 7621056</span>
-              </div>
+              </a>
 
               <div className="contact-item">
-                <FaLocationPinLock />
+                <FaLocationDot />
                 <span>Rawalpindi, Punjab, Pakistan</span>
               </div>
 
-              <div className="contact-item">
+              <a
+                href="https://www.linkedin.com/in/atiq-rehman/"
+                target="_blank"
+                rel="noreferrer"
+                className="contact-item"
+              >
                 <FaLinkedinIn />
                 <span>Atiq Rehman</span>
-              </div>
+              </a>
 
-              <div className="contact-item">
+              <a
+                href="https://github.com/Atiq-Rehman37"
+                target="_blank"
+                rel="noreferrer"
+                className="contact-item"
+              >
                 <FaGithub />
                 <span>Atiq-Rehman37</span>
-              </div>
-            </div>
+              </a>
+            </motion.div>
           </div>
 
           {/* Contact Form */}
           <div className="col-lg-7">
-            <form className="contact-form" onSubmit={sendEmail}>
+            <motion.form
+              className="contact-form"
+              onSubmit={sendEmail}
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
               <div className="row">
                 <div className="col-md-6 mb-3">
                   <input
@@ -152,7 +179,7 @@ const ContactSection = () => {
               <button type="submit" className="contact-btn" disabled={loading}>
                 {loading ? "Sending..." : "Send Message"}
               </button>
-            </form>
+            </motion.form>
           </div>
         </div>
       </div>
